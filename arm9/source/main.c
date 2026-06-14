@@ -7,6 +7,7 @@
 #include "hid.h"
 #include "i2c.h"
 #include "linux_config.h"
+#include "fatfs/sdmmc.h"
 
 __attribute__((noreturn))
 static void mcu_poweroff()
@@ -98,6 +99,7 @@ int main(int argc, char *argv[])
 	flushCaches();
 
 	DeinitFS();
+	sdmmc_shutdown();
 
 	/* Make the ARM11 jump to the Linux payload */
 	*(vu32 *)SYNC_ADDR = SYNC_BOOT_RDY;

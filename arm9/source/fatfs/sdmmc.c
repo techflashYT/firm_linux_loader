@@ -563,3 +563,10 @@ int sdmmc_sdcard_init()
 	int sd_res = SD_Init();
 	return nand_res | sd_res;
 }
+
+int sdmmc_shutdown()
+{
+	sdmmc_send_command(&handelSD, 0, 0);
+	sdmmc_send_command(&handelNAND, 0, 0);
+	return 0;
+}
